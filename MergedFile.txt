@@ -1,0 +1,109 @@
+package FileHandling;
+
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+
+public class CopyContent {
+	public static void main(String[] args) throws Exception {
+		FileInputStream fin=new FileInputStream("");
+		FileOutputStream fout=new FileOutputStream("");
+		int x;
+		while((x=fin.read())!=-1) {
+			System.out.println((char)x);
+			Thread.sleep(1000);
+			fout.write(x);
+		}
+		fout.flush();
+		fin.close();
+		fout.close();
+		
+	}
+
+}
+
+package FileHandling;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+
+class CountPalindromes {
+    public static void main(String[] args) {
+        try (FileInputStream fin = new FileInputStream(
+                "C:\\Users\\sidde\\eclipse-workspace\\siddesh\\FileHandling\\src\\FileHandling\\FileReading.java")) {
+
+            int x;
+            String word = "";
+            int palindromeCount = 0;
+
+            while ((x = fin.read()) != -1) {
+                char ch = (char) x;
+
+                if (Character.isLetterOrDigit(ch)) {
+                    word += ch;  // build word
+                } else {
+                    if (!word.isEmpty()) {
+                        if (isPalindrome(word)) {
+                            palindromeCount++;
+                            System.out.println("Palindrome found: " + word);
+                        }
+                        word = ""; // reset for next word
+                    }
+                }
+            }
+
+            // check last word if file doesn't end with space
+            if (!word.isEmpty() && isPalindrome(word)) {
+                palindromeCount++;
+                System.out.println("Palindrome found: " + word);
+            }
+
+            System.out.println("Total Palindromes in file: " + palindromeCount);
+
+        } catch (IOException e) {
+            System.out.println(e);
+        }
+    }
+
+    // helper method
+    private static boolean isPalindrome(String str) {
+        int i = 0, j = str.length() - 1;
+        while (i < j) {
+            if (str.charAt(i) != str.charAt(j)) {
+                return false;
+            }
+            i++;
+            j--;
+        }
+        return true;
+    }
+}
+
+
+package FileHandling;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+
+class CountVowels {
+	public static void main(String[] args) {
+		try (FileInputStream fin = new FileInputStream(
+				"C:\\Users\\sidde\\eclipse-workspace\\siddesh\\FileHandling\\src\\FileHandling\\FileReading.java")) {
+			int vc = 0;
+			int x;
+			while ((x = fin.read()) != -1) {
+
+				char ch = ((char) x);
+				if ("aeiouAEIOU".indexOf(ch) != -1) {
+					vc++;
+				}
+
+			}
+			System.out.println("vowels is: "+vc);
+		} catch (IOException e) {
+			System.out.println(e);
+		}
+
+	}
+
+}
+
